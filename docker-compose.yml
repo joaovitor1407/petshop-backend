@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: petshopsystem-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_DATABASE=petshopsystem
+    depends_on:
+      - postgres
+    volumes:
+      - ./src:/app/src
+    networks:
+      - petshopsystem-network
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: petshopsystem-postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=petshopsystem
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - petshopsystem-network
+
+volumes:
+  postgres_data:
+
+networks:
+  petshopsystem-network:
+    driver: bridge
