@@ -5,10 +5,6 @@ export async function createPetController(req: Request, res: Response) {
   try {
     const { nome, raca, cor, donoId } = req.body;
 
-    if (!nome || !raca || !cor || !donoId) {
-      return res.status(400).json({ erro: 'Dados do Pet incompletos' });
-    }
-
     const novoPet = await PetRepository.createPet({ nome, raca, cor, donoId });
 
     return res.status(201).json(novoPet);

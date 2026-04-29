@@ -6,10 +6,6 @@ export async function createDonoController(req: Request, res: Response) {
   try {
     const { nome, contato } = req.body;
 
-    if (!nome || !contato) {
-      return res.status(400).json({ erro: 'Nome e contato são obrigatórios' });
-    }
-
     const novoDono = await DonoRepository.createDono({ nome, contato });
 
     return res.status(201).json(novoDono);

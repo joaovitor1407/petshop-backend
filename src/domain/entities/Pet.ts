@@ -9,6 +9,7 @@ import {
 
 import Dono from './Dono';
 import { Agendamento } from './Agendamento';
+import { nullable } from 'zod';
 
 @Entity('pets')
 export class Pet {
@@ -24,7 +25,7 @@ export class Pet {
   @Column({ name: 'dono_id' })
   dono_id?: string;
 
-  @Column()
+  @Column({ nullable: true })
   cor!: string;
 
   @ManyToOne(() => Dono, (dono) => dono.pets)
